@@ -1,6 +1,11 @@
 <div align="center">
 
-# 👻 Ghostpoint
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Support/IconSource/DarkTheme.png">
+  <img src="Support/IconSource/LightTheme.png" alt="Ghostpoint icon" width="160">
+</picture>
+
+# Ghostpoint
 
 **Hide your Mac's mouse cursor with one shortcut.**<br>
 For the streaming sites whose full-screen player never hides it on its own.
@@ -111,7 +116,10 @@ Sources/
   GhostpointCore/   Hide / re-hide / hold-to-reveal logic. No AppKit, fully unit-tested.
   Ghostpoint/       Menu bar app: SwiftUI popover, cursor + event adapters, String Catalog.
 Tests/              Swift Testing suite for GhostpointCore.
-Support/Info.plist  App bundle metadata.
+Support/
+  Info.plist        App bundle metadata.
+  AppIcon.icon      Icon Composer file (light + dark), compiled by actool during `make app`.
+  IconSource/       Original icon artwork.
 ```
 </details>
 

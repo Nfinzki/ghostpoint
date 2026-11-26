@@ -27,6 +27,10 @@ app: build
 	/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(BUILD)" "$(APP)/Contents/Info.plist"
 	# SwiftPM resource bundles (our strings + KeyboardShortcuts') live in Contents/Resources.
 	cp -R "$(BIN)"/*.bundle "$(APP)/Contents/Resources/"
+	# App icon (light + dark): Icon Composer file -> Assets.car (macOS 26+) and AppIcon.icns (older macOS).
+	xcrun actool Support/AppIcon.icon --compile "$(APP)/Contents/Resources" --platform macosx \
+		--minimum-deployment-target 14.0 --app-icon AppIcon \
+		--output-partial-info-plist build.noindex/icon-partial.plist > /dev/null
 	# Ad-hoc signature (no Developer ID yet).
 	codesign --force --deep --sign - "$(APP)"
 	@echo "Built $(APP)"
