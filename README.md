@@ -92,11 +92,15 @@ make run
 | Command | What it does |
 |---|---|
 | `make test` | Runs the unit tests |
-| `make run` | Builds `build/Ghostpoint.app` (universal) and launches it |
-| `make dmg` / `make zip` | Builds `build/Ghostpoint-<version>.dmg` / `.zip` |
+| `make run` | Builds `build.noindex/Ghostpoint.app` (universal), quits any running Ghostpoint and launches the build |
+| `make stop` | Quits the dev build and reopens `/Applications/Ghostpoint.app` |
+| `make install` | Replaces `/Applications/Ghostpoint.app` with the current build |
+| `make dmg` / `make zip` | Builds `build.noindex/Ghostpoint-<version>.dmg` / `.zip` |
 | `make release` | Builds both, ready to upload to a GitHub Release |
 
-The version lives in [`Support/Info.plist`](Support/Info.plist).
+The version lives in [`Support/Info.plist`](Support/Info.plist). Build output goes to
+`build.noindex/` so Spotlight and Launchpad only show the installed app. Avoid turning on
+*Launch at login* from a dev build — it would register that copy instead of the installed one.
 
 <details>
 <summary><b>Project layout</b></summary>
@@ -124,8 +128,10 @@ Support/Info.plist  App bundle metadata.
 - [ ] Recording a new shortcut works and survives relaunch.
 - [ ] Launch at login toggles on/off (check System Settings → General → Login Items).
 - [ ] Quit while hidden → cursor comes back.
-- [ ] Italian: `pkill -x Ghostpoint; open build/Ghostpoint.app --args -AppleLanguages '(it)'` and check the popover.
+- [ ] Italian: `pkill -x Ghostpoint; open build.noindex/Ghostpoint.app --args -AppleLanguages '(it)'` and check the popover.
 - [ ] Energy (`top -pid $(pgrep -x Ghostpoint) -stats cpu,idlew,power`): visible → 0; hidden and idle → ~0; hidden while moving the mouse → well below Chrome.
+
+**Last fully verified:** v0.1.0 on macOS 27.2 (Apple Silicon), 2026-11-26.
 </details>
 
 ## 🙏 Acknowledgements
