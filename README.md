@@ -29,9 +29,10 @@ For the streaming sites whose full-screen player never hides it on its own.
 
 ## 📦 Install
 
-1. Download the latest **`Ghostpoint-x.y.z.zip`** from [Releases](https://github.com/nfinzki/ghostpoint/releases/latest) and unzip it.
-2. Move **`Ghostpoint.app`** to your **Applications** folder.
-3. Open it. Ghostpoint isn't notarized yet, so macOS will block the first launch — see below.
+1. Download the latest release from [Releases](https://github.com/nfinzki/ghostpoint/releases/latest):
+   - **`Ghostpoint-x.y.z.dmg`** — open it and drag **Ghostpoint** onto **Applications**, or
+   - **`Ghostpoint-x.y.z.zip`** — unzip it and move **`Ghostpoint.app`** to **Applications**.
+2. Open it. Ghostpoint isn't notarized yet, so macOS will block the first launch — see below.
 
 <details>
 <summary><b>“Ghostpoint can't be opened” — how to allow it</b></summary>
@@ -92,7 +93,8 @@ make run
 |---|---|
 | `make test` | Runs the unit tests |
 | `make run` | Builds `build/Ghostpoint.app` (universal) and launches it |
-| `make release` | Builds `build/Ghostpoint-<version>.zip` for a GitHub Release |
+| `make dmg` / `make zip` | Builds `build/Ghostpoint-<version>.dmg` / `.zip` |
+| `make release` | Builds both, ready to upload to a GitHub Release |
 
 The version lives in [`Support/Info.plist`](Support/Info.plist).
 

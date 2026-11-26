@@ -8,7 +8,7 @@ APP     := build/Ghostpoint.app
 ARCHS   := --arch arm64 --arch x86_64
 BIN      = $(shell swift build -c release $(ARCHS) --show-bin-path)
 
-.PHONY: all build app run test release clean
+.PHONY: all build app run test zip dmg release clean
 
 all: app
 
@@ -34,10 +34,21 @@ run: app
 	-pkill -x Ghostpoint
 	open "$(APP)"
 
-release: app
+zip: app
 	rm -f "build/Ghostpoint-$(VERSION).zip"
 	ditto -c -k --keepParent "$(APP)" "build/Ghostpoint-$(VERSION).zip"
-	@echo "Upload build/Ghostpoint-$(VERSION).zip to a GitHub Release (tag v$(VERSION))."
+
+# Disk image with the app next to an Applications shortcut, for drag-to-install.
+dmg: app
+	rm -rf build/dmg "build/Ghostpoint-$(VERSION).dmg"
+	mkdir -p build/dmg
+	cp -R "$(APP)" build/dmg/
+	ln -s /Applications build/dmg/Applications
+	hdiutil create -quiet -volname "Ghostpoint" -srcfolder build/dmg -fs HFS+ -format UDZO -ov "build/Ghostpoint-$(VERSION).dmg"
+	rm -rf build/dmg
+
+release: zip dmg
+	@echo "Upload build/Ghostpoint-$(VERSION).dmg and .zip to a GitHub Release (tag v$(VERSION))."
 
 clean:
 	rm -rf .build build
