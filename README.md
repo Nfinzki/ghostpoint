@@ -12,7 +12,7 @@ For the streaming sites whose full-screen player never hides it on its own.
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](#-install)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://swift.org)
-[![Latest release](https://img.shields.io/github/v/release/Nfinzki/ghostpoint?label=download)](https://github.com/Nfinzki/ghostpoint/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/nfinzki/ghostpoint?label=download)](https://github.com/Nfinzki/ghostpoint/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>
